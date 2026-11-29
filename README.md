@@ -1,43 +1,35 @@
 # poteto
 
-このリポに **pstack の skills をプロジェクトローカルで入れ済み**。リポを Cursor で開けば `/poteto-mode` が使える。
+pstack の練習・メモ用リポ。skill 本体は **Cursor プラグイン**で入れる（このリポには載せない）。
 
-```
-npx skills add backnotprop/pstack  # 済（.agents/skills/ に 59 skill）
-```
+## セットアップ（本線）
 
-公式の `/add-plugin pstack` と二重に入れないこと（同名 skill が二重になる）。
-
-## 使い方
-
-1. このリポを Cursor で開く（新しいチャット）
-2. （任意）`/setup-pstack` でモデルを選ぶ
-3. そのまま:
+1. Cursor で `/add-plugin pstack`
+2. `/setup-pstack` でモデルを選ぶ
+3. 新しいチャットを開く
+4. このリポか本物のアプリで:
 
 ```text
 /poteto-mode sandbox/exercises/01-off-by-one の sum が
 末尾要素を落とす。repro first, then fix and verify.
 ```
 
-本番のアプリ開発は、**そのアプリのリポ**を開いて同じように `/poteto-mode` する。アプリ固有の検証は `/create-verification-skill` でアプリ側に生やす。
+本番開発は **本物のアプリリポ**で同じ `/poteto-mode` を使う。検証インフラはアプリ側で `/create-verification-skill`。
 
-## 中身
+## やらないこと
+
+- このリポに `npx skills add backnotprop/pstack` で二重入れしない（プラグインと衝突する）
+- モデル設定（`~/.cursor/rules/pstack-models.mdc`）を Git に載せない
+
+## ディレクトリ
 
 | パス | 用途 |
 |------|------|
-| [`.agents/skills/`](.agents/skills/) | pstack skill 一式（`poteto-mode` 含む） |
-| [`.cursor/agents/`](.cursor/agents/) | `poteto-agent` / `comment-sicko` |
-| [`skills-lock.json`](skills-lock.json) | `npx skills` のロック |
-| [`sandbox/`](sandbox/) | 練習用ミニ課題 |
-| [`docs/`](docs/) | 運用メモ枠 |
+| [`docs/`](docs/) | 運用メモ |
 | [`prompts/`](prompts/) | コピペ用プロンプト |
+| [`sandbox/`](sandbox/) | プラグイン導入後の練習課題 |
 
-## 更新
+## 公式
 
-```bash
-npx skills update -y
-```
-
-## 出典
-
-skills は [backnotprop/pstack](https://github.com/backnotprop/pstack)（[cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) のミラー、MIT）からコピー。
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack)
+- [guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md)

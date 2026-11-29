@@ -13,4 +13,4 @@
 - `/poteto-help` は答えと促しを返すだけで仕事は始めない。送るのは自分
 - verify skill・Feature Map は**アプリのリポ**に置く
 - モデル設定はローカル。ここにコミットしない
-- `/add-plugin pstack` と `.agents/skills` の二重入れは避ける
+- skill はプラグインだけ。このリポに `npx skills add` で二重入れしない

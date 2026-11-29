@@ -1,22 +1,18 @@
 # セットアップメモ
 
-## このリポ（済）
+## 必須（Cursor プラグイン）
 
-- [x] `npx skills add backnotprop/pstack --skill '*' --agent cursor -y --copy`
-- [x] `.agents/skills/` に 59 skill（`poteto-mode` 含む）
-- [x] `.cursor/agents/` に `poteto-agent` / `comment-sicko`
-
-## あなたが Cursor でやること
-
-- [ ] このリポを開いて **新しいチャット** を開始
-- [ ] `/` メニューに `poteto-mode` が出るか確認
-- [ ] （任意）`/setup-pstack` — モデル設定は `~/.cursor/rules/`（コミットしない）
+- [ ] `/add-plugin pstack`
+- [ ] （任意）`/add-plugin cursor-team-kit`
+- [ ] `/setup-pstack`（出力は `~/.cursor/rules/pstack-models.mdc`。コミットしない）
+- [ ] 新しいチャットを開く
+- [ ] `/` に `poteto-mode` が出ることを確認
 - [ ] sandbox か本物のアプリで `/poteto-mode` を1本回す
+- [ ] （推奨・アプリ側）`/create-verification-skill`
 
-## 注意
+## やらないこと
 
-- `/add-plugin pstack` とこのプロジェクト skill は**どちらか一方**にする
-- 本物のアプリでは、そのリポでも同様に skill を入れるか、公式プラグインを使う
+- このリポへ `npx skills add ... pstack`（プラグインと二重になる）
 
 ## 完了の定義の書き方
 
