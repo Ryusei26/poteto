@@ -11,5 +11,6 @@
 - 一発で分かる1行修正に `/poteto-mode` 全部乗せは過剰
 - playbook 名を自分で指定しなくてよい。ゴールと完了条件で足りる
 - `/poteto-help` は答えと促しを返すだけで仕事は始めない。送るのは自分
-- verify skill・Feature Map は**アプリのリポ**に置く（このリポではない）
+- verify skill・Feature Map は**アプリのリポ**に置く
 - モデル設定はローカル。ここにコミットしない
+- `/add-plugin pstack` と `.agents/skills` の二重入れは避ける
