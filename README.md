@@ -1,44 +1,46 @@
 # poteto
 
-個人の **pstack 運用基地**。
+pstack 練習・メモ用の補助リポ。**`/poteto-mode` 本体ではない。**
 
-製品コードは置かない。Cursor に入れた [pstack](https://github.com/cursor/plugins/tree/main/pstack) の上に載せる、自分用のメモ・skill 下書き・練習課題をここに集める。
+## `/poteto-mode` で開発するには（本線）
+
+このリポを用意しただけでは足りない。次が必須。
+
+1. **自分の Cursor（Desktop / Agents）で** `/add-plugin pstack` を実行する  
+   → 公式プラグインが入る。ここが playbook / skill / 原則の実体。
+2. `/setup-pstack` でモデルを選ぶ（設定は `~/.cursor/rules/`。Git には載せない）
+3. **本物のアプリリポ**を開く
+4. そのチャットで `/poteto-mode <ゴール>. <完了条件>.` と書く
+5. （推奨）同じアプリリポで `/create-verification-skill`  
+   → `.cursor/skills/verify-*/` がそのアプリ専用の検証インフラになる
 
 ```
-Cursor プラグイン: pstack（共通）
-        ↓
-  このリポ（自分の流儀・メモ・実験）
-        ↓
-  各プロダクトリポ（verify skill / Feature Map / Benny）
+① 公式プラグイン pstack（Cursor にインストール）
+② 本物のアプリリポで /poteto-mode
+③ アプリリポ内に verify skill / Feature Map / 自分用 mode
 ```
 
-## いまやること
+自作の「プラグイン専用リポ」は、複数アプリで同じ自作 skill を配りたくなったときの発展形。導入の本線ではない。
 
-1. Cursor で `/add-plugin pstack`
-2. `/setup-pstack` でモデルを選ぶ（設定は `~/.cursor/rules/` 側。ここにはコミットしない）
-3. 普段のプロダクトリポで `/poteto-mode` を回す
-4. 効いた促し・失敗をこのリポの `docs/` と `prompts/` に残す
-
-## ディレクトリ
+## このリポの役割
 
 | パス | 用途 |
 |------|------|
-| [`docs/`](docs/) | 運用ノート（playbook・原則・落とし穴） |
+| [`docs/`](docs/) | 自分が回したあとの運用メモ |
 | [`prompts/`](prompts/) | コピペ用プロンプト |
-| [`skills/`](skills/) | `/automate-me` や自作 skill の下書き |
-| [`sandbox/`](sandbox/) | `/poteto-mode` 練習用のミニ課題 |
+| [`skills/`](skills/) | `/automate-me` などの下書き（本番はアプリ側 `.cursor/skills/`） |
+| [`sandbox/`](sandbox/) | プラグイン導入後の練習用ミニ課題 |
 
-## 置かないもの
+## 練習（プラグイン導入後）
 
-- pstack 本体のフォーク（公式は `cursor/plugins`）
-- プロダクトのアプリコード
-- アプリ固有の verification skill（各アプリ側へ）
-- モデル設定ファイル（マシンローカル）
+このリポを Cursor で開き:
 
-## 公式リンク
+```text
+/poteto-mode sandbox/exercises/01-off-by-one の sum が
+末尾要素を落とす。repro first, then fix and verify.
+```
 
-- [pstack README](https://github.com/cursor/plugins/blob/main/pstack/README.md)
-- [pstack guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md)
-- [pstack explained](https://hustlecoding.github.io/pstack-explained/)（非公式の読み方ガイド）
+## 公式
 
-詰まったら Cursor で `/poteto-help`。
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack)
+- [guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md)

@@ -1,21 +1,19 @@
 # セットアップメモ
 
-## Cursor
+## 必須（Cursor 側・このリポの外）
 
-- [ ] `/add-plugin pstack`
-- [ ] （任意）`/add-plugin cursor-team-kit` — `/deslop`, `control-ui`, `control-cli`
-- [ ] `/setup-pstack` — reasoning budget と役割別モデル
-- [ ] 新しいチャットを開き、実タスク1本を `/poteto-mode` で回す
+- [ ] 自分の Cursor で `/add-plugin pstack`
+- [ ] `/setup-pstack`（出力は `~/.cursor/rules/pstack-models.mdc`。コミットしない）
+- [ ] 新しいチャットを開く
+- [ ] **本物のアプリリポ**で `/poteto-mode` を1本回す
+- [ ] （推奨）そのアプリで `/create-verification-skill`
 
-モデル設定の出力先（コミットしない）:
+## 任意
 
-```text
-~/.cursor/rules/pstack-models.mdc
-```
+- [ ] `/add-plugin cursor-team-kit` — `/deslop`, `control-ui`, `control-cli`
+- [ ] このリポの `sandbox/` で練習
 
 ## 完了の定義の書き方
-
-ゴールだけだと弱い。「どうなったら終わりか」を同じメッセージに入れる。
 
 ```text
 /poteto-mode <何をしたいか>. <再現 or 制約>. verify <どう確認するか>.
